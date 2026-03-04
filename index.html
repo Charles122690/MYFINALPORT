@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/flowbite@1.4.0/dist/flowbite.js"></script>
+
+
+
+    <title>MY PORTFOLIO</title>
+</head>
+
+<style>
+    * {
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .orbitron {
+        font-family: 'Orbitron', monospace;
+    }
+
+    body {
+        background: radial-gradient(ellipse at center, #010d28 0%, #000003 100%);
+        overflow-x: hidden;
+    }
+
+    /* Matrix Animation */
+    .matrix-code {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.1;
+    }
+
+    /* Cyber Grid */
+    .cyber-grid {
+        background-image:
+            linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -1;
+    }
+
+    /* Hologram Effect */
+    .hologram {
+        background: rgba(6, 182, 212, 0.05);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Neon Text */
+    .neon-text {
+        color: #0eb6d4;
+        text-shadow: 0 0 10px #0b4f5b, 0 0 20px #06b6d4, 0 0 30px #06b6d4;
+    }
+
+    /* Floating Orbs */
+    .floating-orb {
+        position: fixed;
+        background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 8s ease-in-out infinite;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-30px) rotate(180deg);
+        }
+    }
+
+    /* Pulse Ring */
+    .pulse-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: 2px solid rgba(6, 182, 212, 0.5);
+        border-radius: 50%;
+        animation: pulse 3s ease-out infinite;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(-50%, -50%) scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    /* Glitch Effect */
+    .glitch {
+        position: relative;
+        animation: glitch 2s linear infinite;
+    }
+
+    @keyframes glitch {
+
+        2%,
+        64% {
+            transform: translate(2px, 0) skew(0deg);
+        }
+
+        4%,
+        60% {
+            transform: translate(-2px, 0) skew(0deg);
+        }
+
+        62% {
+            transform: translate(0, 0) skew(5deg);
+        }
+    }
+
+    /* Skill Bars */
+    .skill-bar {
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .skill-progress {
+        background: linear-gradient(90deg, #06b6d4, #0891b2);
+        height: 100%;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skill-progress::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            left: -100%;
+        }
+
+        100% {
+            left: 100%;
+        }
+    }
+
+    /* Project Cards */
+    .project-card {
+        background: rgba(6, 182, 212, 0.05);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+        border-color: rgba(6, 182, 212, 0.5);
+        box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+        transform: translateY(-10px);
+    }
+
+    /* Typing Animation */
+    @keyframes typing {
+        from {
+            width: 0;
+        }
+
+        to {
+            width: 100%;
+        }
+    }
+
+    @keyframes blink {
+        50% {
+            border-color: transparent;
+        }
+    }
+
+    .typing {
+        width: 0;
+        animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 3px solid #06b6d4;
+    }
+
+    /* Scroll Animations */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Contact Form */
+    .cyber-input {
+        background: rgba(6, 182, 212, 0.05);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .cyber-input:focus {
+        outline: none;
+        border-color: #06b6d4;
+        box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+    }
+
+    /* Smooth Scrolling */
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+
+
+<body class="text-white">
+    <div id="app">
+
+        <div class="matrix-code" id="matrix"></div>
+
+        <!-- Cyber Grid Background -->
+        <div class="fixed inset-0 cyber-grid"></div>
+
+        <!-- Floating Orbs -->
+        <div class="floating-orb w-30 h-20 top-15 left-15" style="animation-delay: 0s;"></div>
+        <div class="floating-orb w-30 h-20 top-1/3 right-25" style="animation-delay: 2s;"></div>
+        <div class="floating-orb w-16 h-16 bottom-20 left-1/4" style="animation-delay: 4s;"></div>
+        <div class="floating-orb w-10 h-15 top-2/3 right-1/3" style="animation-delay: 6s;"></div>
+
+        <!-- Navigation -->
+        <nav class="fixed top-0 w-full z-50 hologram">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="orbitron text-2xl font-bold neon-text">
+                        &lt;CHARLES VERANO&gt;
+                    </div>
+
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#home" class="hover:text-cyan-400 transition-all duration-300 relative group">HOME<span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span></a>
+                        <a href="#about"
+                            class="hover:text-cyan-400 transition-all duration-300 relative group">ABOUT<span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span></a>
+                        <a href="#skills"
+                            class="hover:text-cyan-400 transition-all duration-300 relative group">SKILLS<span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span></a>
+                        <a href="#projects"
+                            class="hover:text-cyan-400 transition-all duration-300 relative group">PROJECTS<span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span></a>
+                        <a href="#contact"
+                            class="hover:text-cyan-400 transition-all duration-300 relative group">CONTACT<span
+                                class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-400 group-hover:w-full transition-all duration-300"></span></a>
+                    </div>
+
+                    <button id="mobile-menu" class="md:hidden text-2xl">≡</button>
+                </div>
+            </div>
+
+            <div id="mobile-nav" class="md:hidden hidden hologram">
+                <div class="px-6 py-4 space-y-4">
+                    <a href="#home" class="block hover:text-cyan-400 transition-colors">HOME</a>
+                    <a href="#about" class="block hover:text-cyan-400 transition-colors">ABOUT</a>
+                    <a href="#skills" class="block hover:text-cyan-400 transition-colors">SKILLS</a>
+                    <a href="#projects" class="block hover:text-cyan-400 transition-colors">PROJECTS</a>
+                    <a href="#contact" class="block hover:text-cyan-400 transition-colors">CONTACT</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center justify-center relative z-10 pt-20">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center space-y-8">
+                    <div class="relative inline-block mb-12">
+                        <div class="pulse-ring w-64 h-64"></div>
+                        <div class="pulse-ring w-64 h-64" style="animation-delay: 1s;"></div>
+                        <div class="relative w-64 h-64 mx-auto hologram rounded-full overflow-hidden">
+                            <img src="me.png" alt="Acode Master" class="w-full h-full object-cover" />
+                        </div>
+                    </div>
+
+                    <div class="orbitron text-6xl md:text-8xl font-black mb-6">
+                        <span class="neon-text">CHARLES.VERANO</span><br />
+                        
+                    </div>
+
+                    <div class="text-2xl md:text-3xl text-cyan-200 mb-8">
+                        <div id="typing-text" class="h-12">Coding the Future, Mastering the Web</div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                        <button
+                            class="hologram px-12 py-4 text-xl font-bold neon-text hover:bg-cyan-900/30 transition-all duration-300 transform hover:scale-105">
+                            HIRE ME NOW
+                        </button>
+                        <button
+                            class="border-2 border-cyan-400 px-12 py-4 text-xl font-bold text-cyan-400 hover:bg-cyan-400 hover:text-slate-900 transition-all duration-300 transform hover:scale-105">
+                            VIEW PROJECTS
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-8 mt-16">
+                        <div class="hologram p-6 rounded-lg">
+                            <div class="orbitron text-4xl font-bold neon-text mb-2">1</div>
+                            <div class="text-cyan-200">Years Experience</div>
+                        </div>
+                        <div class="hologram p-6 rounded-lg">
+                            <div class="orbitron text-4xl font-bold neon-text mb-2">10+</div>
+                            <div class="text-cyan-200">Projects Done</div>
+                        </div>
+                        <div class="hologram p-6 rounded-lg">
+                            <div class="orbitron text-4xl font-bold neon-text mb-2">92%</div>
+                            <div class="text-cyan-200">Success Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 relative z-10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="orbitron text-5xl font-bold neon-text mb-4">ABOUT ME</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <div class="hologram p-2 rounded-lg">
+                            <img src="7.png" alt="Coding Setup" class="w-full h-80 object-cover rounded-lg" />
+                        </div>
+                    </div>
+
+                    <div class="fade-in space-y-6">
+                        <h3 class="text-3xl font-bold text-cyan-300 mb-4">Front-End Web Developer</h3>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            Welcome to my digital realm! I'm Charles Verano, A junior front-end web developer with a
+                            strong foundation in HTML, CSS, TAILWIND, BOOTSTRAP, FIGMA, VUE and JAVASCRIPT. I enjoy
+                            creating responsive desings and continuosly improving my skills through hands-on projects
+                            and real-world practice.
+                        </p>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            I help bring ideas to life through clean and responsive front-end design. As an entry-level
+                            front-end web developer, i focus on creating user-friendly interfaces using learned skills.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-6 mt-8">
+                            <div class="hologram p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold neon-text">Frontend</div>
+                                <div class="text-sm text-gray-400">Vue,CSS</div>
+                            </div>
+                            <div class="hologram p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold neon-text">Frontend</div>
+                                <div class="text-sm text-gray-400">Bootstrap, Tailwind</div>
+                            </div>
+                            <div class="hologram p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold neon-text">Frontend</div>
+                                <div class="text-sm text-gray-400">Figma</div>
+                            </div>
+                            <div class="hologram p-4 rounded-lg text-center">
+                                <div class="text-2xl font-bold neon-text">Frontend</div>
+                                <div class="text-sm text-gray-400">JavaScript</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 relative z-10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="orbitron text-5xl font-bold neon-text mb-4">SKILLS</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold text-cyan-300 mb-8">Technical Skills</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">JavaScript / TypeScript</span>
+                                    <span class="text-cyan-400">88%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 95%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">tailwindcss</span>
+                                    <span class="text-cyan-400">92%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 92%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">Bootstrap</span>
+                                    <span class="text-cyan-400">88%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 88%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">Figma</span>
+                                    <span class="text-cyan-400">85%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 92%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">VUE</span>
+                                    <span class="text-cyan-400">90%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 90%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold text-cyan-300 mb-8">Professional Skills</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">Problem Solving</span>
+                                    <span class="text-cyan-400">98%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 98%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">Team Leadership</span>
+                                    <span class="text-cyan-400">87%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 87%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">Project Management</span>
+                                    <span class="text-cyan-400">91%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 91%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">Client Communication</span>
+                                    <span class="text-cyan-400">94%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 94%;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold">Innovation</span>
+                                    <span class="text-cyan-400">96%</span>
+                                </div>
+                                <div class="skill-bar h-3">
+                                    <div class="skill-progress" style="width: 96%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="flex justify-center py-20 relative z-10">
+            <div class="px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="orbitron text-5xl font-bold neon-text mb-4">PROJECTS</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto"></div>
+                </div>
+
+                
+
+                    <div class="w-390 h-0 absolute z-40">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div class="border-white border-2 px-5 rounded-lg">
+                                <div class="relative mb-4 p-6 overflow-hidden rounded-lg">
+                                    <img src="collab.avif" alt="Real-time Collaboration Tool"
+                                        class="w-full h-31 object-cover transition-transform duration-300 hover:scale-110" />
+                                </div>
+                                <h3 class="text-xl font-bold text-cyan-300">Real-time Collaboration Tool</h3>
+                                <p class="text-gray-400">Develop user user-friendly front-end experience that
+                                    support
+                                    real-time collaboration. The goal is to ensure that users can see updates instantly,
+                                    interact smoothly, and collaborate without confusion through a clean and responsive
+                                    interface.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">tailwindcss</span>
+                                    <span class="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">VUE</span>
+                                    <span
+                                        class="px-3 py-1 bg-cyan-900/50 text-cyan-300 text-sm rounded-full">Figma</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="max-w-2xl mx-auto w-200 ml-137">
+
+                        <div id="default-carousel" class="relative rounded-lg overflow-hidden shadow-lg"
+                            data-carousel="static">
+                            <!-- Carousel wrapper -->
+                            <div class="relative h-80 md:h-96" data-carousel-inner>
+                                <!-- Item 1 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="1.png" class="object-cover w-full h-full" alt="Slide 1">
+                                    <span
+                                        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl font-semibold text-white md:text-2xl dark:text-gray-800">First
+                                        Slide</span>
+                                </div>
+                                <!-- Item 2 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="2.png" class="object-cover w-full h-full" alt="Slide 2">
+                                </div>
+                                <!-- Item 3 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="3.png" class="object-cover w-full h-full" alt="Slide 3">
+                                </div>
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="4.png" class="object-cover w-full h-full" alt="Slide 4">
+                                    <span
+                                        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl font-semibold text-white md:text-2xl dark:text-gray-800">First
+                                        Slide</span>
+                                </div>
+                                <!-- Item 2 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="5.png" class="object-cover w-full h-full" alt="Slide 5">
+                                </div>
+                                <!-- Item 3 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="6.png" class="object-cover w-full h-full" alt="Slide 6">
+                                </div>
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="7.png" class="object-cover w-full h-full" alt="Slide 7">
+                                    <span
+                                        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl font-semibold text-white md:text-2xl dark:text-gray-800">First
+                                        Slide</span>
+                                </div>
+                                <!-- Item 2 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="8.png" class="object-cover w-full h-full" alt="Slide 8">
+                                </div>
+                                <!-- Item 3 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="9.png" class="object-cover w-full h-full" alt="Slide 9">
+                                </div>
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="10.png" class="object-cover w-full h-full" alt="Slide 10">
+                                    <span
+                                        class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl font-semibold text-white md:text-2xl dark:text-gray-800">First
+                                        Slide</span>
+                                </div>
+                                <!-- Item 2 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="11.png" class="object-cover w-full h-full" alt="Slide 11">
+                                </div>
+                                <!-- Item 3 -->
+                                <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                                    <img src="12.png" class="object-cover w-full h-full" alt="Slide 12">
+                                </div>
+                            </div>
+                            <!-- Slider indicators -->
+                            <div class="flex absolute bottom-5 left-1/2 z-30 -translate-x-1/2 space-x-2"
+                                data-carousel-indicators>
+                                <button type="button"
+                                    class="w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 focus:outline-none focus:bg-gray-400 transition"></button>
+                                <button type="button"
+                                    class="w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 focus:outline-none focus:bg-gray-400 transition"></button>
+                                <button type="button"
+                                    class="w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 focus:outline-none focus:bg-gray-400 transition"></button>
+                            </div>
+                            <!-- Slider controls -->
+                            <button type="button"
+                                class="flex absolute top-1/2 left-3 z-40 items-center justify-center w-10 h-10 bg-gray-200/50 rounded-full hover:bg-gray-300 focus:outline-none transition"
+                                data-carousel-prev>
+                                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 19l-7-7 7-7">
+                                    </path>
+                                </svg>
+                            </button>
+                            <button type="button"
+                                class="flex absolute top-1/2 right-3 z-40 items-center justify-center w-10 h-10 bg-gray-200/50 rounded-full hover:bg-gray-300 focus:outline-none transition"
+                                data-carousel-next>
+                                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7">
+                                    </path>
+                                </svg>
+                            </button>
+                        </div>
+
+                    </div>
+                
+
+
+            </div>
+
+
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 relative z-10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="orbitron text-5xl font-bold neon-text mb-4">CONTACT</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold text-cyan-300 mb-8">Get In Touch</h3>
+                        <p class="text-lg text-gray-300 mb-8">
+                            Whether you're starting from scratch or improving an existing site, I'm here to help. I
+                            approach every project with care, clarity, and attention to detail. Get in touch and let's
+                            talk about your next step.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 hologram rounded-full flex items-center justify-center">
+                                    <span class="text-cyan-400 text-xl">📧</span>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold">Email</div>
+                                    <div class="text-cyan-400">charlesverano2@gmail.com</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 hologram rounded-full flex items-center justify-center">
+                                    <span class="text-cyan-400 text-xl">📱</span>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold">Phone</div>
+                                    <div class="text-cyan-400">+639158080656</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 hologram rounded-full flex items-center justify-center">
+                                    <span class="text-cyan-400 text-xl">📍</span>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold">Location</div>
+                                    <div class="text-cyan-400">Tagum City, Philippines</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 hologram rounded-full flex items-center justify-center">
+                                    <span class="text-cyan-400 text-xl">💼</span>
+                                </div>
+                                <div>
+                                    <div class="text-white font-semibold">LinkedIn</div>
+                                    <div class="text-cyan-400">https://www.upwork.com/freelancers/~01820aea34837b1aa5
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <h4 class="text-xl font-bold text-cyan-300 mb-4">Follow Me</h4>
+                            <div class="flex space-x-4">
+                                <a href="#"
+                                    class="w-12 h-12 hologram rounded-full flex items-center justify-center text-cyan-400 hover:text-white transition-colors">📘</a>
+                                <a href="#"
+                                    class="w-12 h-12 hologram rounded-full flex items-center justify-center text-cyan-400 hover:text-white transition-colors">🐦</a>
+                                <a href="#"
+                                    class="w-12 h-12 hologram rounded-full flex items-center justify-center text-cyan-400 hover:text-white transition-colors">📷</a>
+                                <a href="#"
+                                    class="w-12 h-12 hologram rounded-full flex items-center justify-center text-cyan-400 hover:text-white transition-colors">💻</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <form class="hologram p-8 rounded-lg space-y-6">
+                            <h3 class="text-2xl font-bold text-cyan-300 mb-6">Send Message</h3>
+
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-white font-semibold mb-2">First Name</label>
+                                    <input type="text" class="w-full px-4 py-3 cyber-input rounded-lg"
+                                        placeholder="John" />
+                                </div>
+                                <div>
+                                    <label class="block text-white font-semibold mb-2">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-3 cyber-input rounded-lg"
+                                        placeholder="Doe" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 cyber-input rounded-lg"
+                                    placeholder="john@example.com" />
+                            </div>
+
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Subject</label>
+                                <input type="text" class="w-full px-4 py-3 cyber-input rounded-lg"
+                                    placeholder="Project Discussion" />
+                            </div>
+
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Message</label>
+                                <textarea rows="5" class="w-full px-4 py-3 cyber-input rounded-lg resize-none"
+                                    placeholder="Tell me about your project..."></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 hologram text-xl font-bold neon-text hover:bg-cyan-900/30 transition-all duration-300 transform hover:scale-105">
+                                SEND MESSAGE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 border-t border-cyan-900/30 relative z-10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="orbitron text-2xl font-bold neon-text mb-4">
+                            &lt;Charles Verano/&gt;
+                        </div>
+                        <p class="text-gray-400">
+                            Crafting digital experiences that push the boundaries of innovation and technology.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-300 mb-4">Services</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">UI/UX Design</a></li>
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">Website Design
+                                    Implementation</a></li>
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">Responsive Web Development</a>
+                            </li>
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">Consulting</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-300 mb-4">Technologies</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">Tailwind CSS</a></li>
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">VUE</a></li>
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">Bootstrap</a></li>
+                            <li><a href="#" class="hover:text-cyan-400 transition-colors">JavaScript</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xl font-bold text-cyan-300 mb-4">Quick Links</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#about" class="hover:text-cyan-400 transition-colors">About</a></li>
+                            <li><a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a></li>
+                            <li><a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a></li>
+                            <li><a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="border-t border-cyan-900/30 mt-12 pt-8 text-center">
+                    <p class="text-gray-400">
+                        &copy; 2026 CHARLES VERANO. All rights reserved. | Clean Responsive ⚡ Web Interfaces
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+
+    </div>
+
+
+    <script>
+
+        Vue.createApp({
+            data() {
+                return {
+
+
+                }
+            },
+            methods: {
+
+
+
+            }
+        }).mount('#app');
+
+
+
+
+
+
+
+
+
+        // Matrix Rain Effect
+        function createMatrix() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            document.getElementById('matrix').appendChild(canvas);
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.style.position = 'absolute';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.zIndex = '-1';
+
+            const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+            const matrixArray = matrix.split("");
+            const fontSize = 10;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+
+            for (let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#0ff';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            setInterval(draw, 35);
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // Initialize Matrix
+        createMatrix();
+
+        // Typing Animation
+        const phrases = [
+            "Coding today, Building the future",
+            "Front-End Web Developer",
+            "Clean Responsive Web Interfaces ",
+            "Transforming Ideas into Reality"
+        ];
+
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const pauseTime = 2000;
+
+        function typeWriter() {
+            const currentPhrase = phrases[phraseIndex];
+            const typingElement = document.getElementById('typing-text');
+
+            if (isDeleting) {
+                typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? deletingSpeed : typingSpeed;
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                typeSpeed = pauseTime;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // Start typing animation
+        typeWriter();
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu').addEventListener('click', function () {
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileNav.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                document.getElementById('mobile-nav').classList.add('hidden');
+            });
+        });
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add active nav link highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+                link.classList.remove('text-cyan-400');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-cyan-400');
+                }
+            });
+        });
+
+        // Form Submission
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Create success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'fixed top-20 right-6 bg-green-500/20 border border-green-400 text-green-400 px-6 py-4 rounded-lg z-50';
+            successMessage.textContent = 'Message sent successfully! I\'ll get back to you soon.';
+            document.body.appendChild(successMessage);
+
+            // Remove message after 3 seconds
+            setTimeout(() => {
+                successMessage.remove();
+            }, 3000);
+
+            // Reset form
+            this.reset();
+        });
+
+        // Add parallax effect to floating orbs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const orbs = document.querySelectorAll('.floating-orb');
+
+            orbs.forEach((orb, index) => {
+                const speed = 0.5 + (index * 0.1);
+                orb.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add glitch effect to main title on hover
+        document.querySelector('.orbitron').addEventListener('mouseenter', function () {
+            this.classList.add('glitch');
+            setTimeout(() => {
+                this.classList.remove('glitch');
+            }, 1000);
+        });
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
